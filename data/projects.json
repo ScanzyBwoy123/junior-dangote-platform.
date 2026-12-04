@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "projects": [
+    {
+      "name": "WA-AutoBot",
+      "category": "WhatsApp automation",
+      "description": "WhatsApp automation project with a dedicated bot interface and pairing workflow.",
+      "status": "Existing",
+      "url": "https://scanzybw123.github.io/WA-AutoBot/"
+    },
+    {
+      "name": "PulsePrep",
+      "category": "Education technology",
+      "description": "A nursing and health-sciences learning platform with practice questions and exam preparation.",
+      "status": "Existing",
+      "url": "https://scanzybw123.github.io/PulsePrep/"
+    },
+    {
+      "name": "Shining and Brighting",
+      "category": "Digital platform",
+      "description": "A platform in the Junior Dangote project ecosystem.",
+      "status": "In Development"
+    },
+    {
+      "name": "Instagram automation",
+      "category": "Social integration",
+      "description": "Planned social publishing and workflow integration.",
+      "status": "Upcoming"
+    },
+    {
+      "name": "YouTube automation",
+      "category": "Social integration",
+      "description": "Planned YouTube workflow and channel integration.",
+      "status": "Upcoming"
+    },
+    {
+      "name": "TikTok automation",
+      "category": "Social integration",
+      "description": "Planned TikTok workflow and publishing integration.",
+      "status": "Upcoming"
+    }
+  ]
+}
