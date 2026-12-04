@@ -39,15 +39,97 @@ const displayStatus = value => ({
   archived:"Archived"
 }[String(value || "").toLowerCase()] || String(value || "Existing"));
 
+const projectCategoryByName = {
+  "WA-AutoBot":"Automation",
+  "PulsePrep":"Education",
+  "Shining and Brighting":"Digital Platforms",
+  "Instagram automation":"Automation",
+  "YouTube automation":"Automation",
+  "TikTok automation":"Automation",
+  "DevTools API":"Developer Tools",
+  "AI Science Cartoon Studio":"Education",
+  "Junior Dangote Assistant":"AI & Assistants",
+  "Junior Dangote Twin":"AI & Assistants",
+  "TokBoost GH":"Digital Platforms",
+  "PulsePrep Shareable Exams":"Education",
+  "GoalMind AI":"Sports & Analytics",
+  "SnapShare":"Photography",
+  "LectureNote AI":"Education",
+  "ArtifyGH":"Creative & Media",
+  "JD IQ":"Research & Intelligence",
+  "ResearchMate AI":"Research & Intelligence",
+  "JU LIVE":"Digital Platforms",
+  "Junior Notepad":"Productivity",
+  "Brain Battle: Science Edition":"Education",
+  "Mini Task Tracker":"Productivity",
+  "Hacker Pro CS":"Computing Education",
+  "MayGad":"Digital Platforms",
+  "Pro":"Digital Platforms"
+};
+
+let allProjects = [];
+
+function categoryFor(project){
+  return project.category || projectCategoryByName[project.name] || "Digital Platforms";
+}
+
+function normalizedStatus(project){
+  return String(project.status || "Existing").toLowerCase().replace(/\s+/g,"_");
+}
+
+function updateProjectFilters(projects){
+  const categorySelect = document.getElementById("projectCategoryFilter");
+  if(!categorySelect)return;
+  const current = categorySelect.value || "all";
+  const categories = [...new Set(projects.map(categoryFor))].sort((a,b)=>a.localeCompare(b));
+  categorySelect.innerHTML = '<option value="all">All categories</option>' +
+    categories.map(category=>`<option value="${escapeHTML(category)}">${escapeHTML(category)}</option>`).join("");
+  categorySelect.value = categories.includes(current) ? current : "all";
+}
+
 function renderProjects(projects){
   const grid=document.getElementById("projectGrid");
   if(!grid)return;
-  grid.innerHTML=projects.map(project=>{
+  const categoryFilter = document.getElementById("projectCategoryFilter")?.value || "all";
+  const statusFilter = document.getElementById("projectStatusFilter")?.value || "all";
+  const filtered = projects.filter(project =>
+    (categoryFilter === "all" || categoryFor(project) === categoryFilter) &&
+    (statusFilter === "all" || normalizedStatus(project) === statusFilter)
+  );
+  const count = document.getElementById("projectCount");
+  if(count){
+    count.textContent = `Showing ${filtered.length} of ${projects.length} projects`;
+  }
+  if(!filtered.length){
+    grid.innerHTML = '<div class="project-empty">No projects match these filters. Try another category or status.</div>';
+    return;
+  }
+  grid.innerHTML=filtered.map(project=>{
     const url=project.public_url || project.url || project.repository_url || "";
     const safeUrl = /^https:\/\//i.test(url) ? url : "";
-    return `<article class="project-card"><div class="project-top"><span class="project-symbol">${escapeHTML(project.symbol || symbolFor(project.name))}</span><span class="project-status">${escapeHTML(displayStatus(project.status))}</span></div><h3>${escapeHTML(project.name)}</h3><p>${escapeHTML(project.description || project.category || "Junior Dangote project")}</p>${safeUrl? `<a class="project-link" href="${escapeHTML(safeUrl)}" target="_blank" rel="noopener">Explore project ↗</a>` : '<span class="project-link disabled">Details coming soon</span>'}</article>`;
+    const category = categoryFor(project);
+    const status = normalizedStatus(project);
+    return `<article class="project-card">
+      <div class="project-top">
+        <span class="project-symbol">${escapeHTML(project.symbol || symbolFor(project.name))}</span>
+        <span class="project-status status-${escapeHTML(status)}">${escapeHTML(displayStatus(project.status))}</span>
+      </div>
+      <span class="project-category">${escapeHTML(category)}</span>
+      <h3>${escapeHTML(project.name)}</h3>
+      <p>${escapeHTML(project.description || "Junior Dangote digital project.")}</p>
+      ${safeUrl? `<a class="project-link" href="${escapeHTML(safeUrl)}" target="_blank" rel="noopener">Explore project <span aria-hidden="true">↗</span></a>` : '<span class="project-link disabled">Details coming soon</span>'}
+    </article>`;
   }).join("");
 }
+
+function setProjects(projects){
+  allProjects = Array.isArray(projects) ? projects : [];
+  updateProjectFilters(allProjects);
+  renderProjects(allProjects);
+}
+
+document.getElementById("projectCategoryFilter")?.addEventListener("change",()=>renderProjects(allProjects));
+document.getElementById("projectStatusFilter")?.addEventListener("change",()=>renderProjects(allProjects));
 
 async function loadProjects(){
   try{
@@ -59,15 +141,15 @@ async function loadProjects(){
     if(!response.ok)throw new Error("Live project service unavailable");
     const result=await response.json();
     if(!result.ok || !Array.isArray(result.projects))throw new Error("Invalid project response");
-    renderProjects(result.projects.length ? result.projects : fallbackProjects);
+    setProjects(result.projects.length ? result.projects : fallbackProjects);
   }catch(error){
     try{
       const response=await fetch("data/projects.json",{cache:"no-store"});
       if(!response.ok)throw new Error("Project registry unavailable");
       const data=await response.json();
-      renderProjects(Array.isArray(data.projects)?data.projects:fallbackProjects);
+      setProjects(Array.isArray(data.projects)?data.projects:fallbackProjects);
     }catch(fallbackError){
-      renderProjects(fallbackProjects);
+      setProjects(fallbackProjects);
     }
   }
 }
