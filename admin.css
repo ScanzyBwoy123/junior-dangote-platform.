@@ -14,3 +14,5 @@
 .detail-field p{margin:0;color:#e7edf4;font-size:13px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
 .detail-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
 @media(max-width:650px){.enquiry-tools{width:100%;display:grid;grid-template-columns:1fr}.enquiry-tools .filter-label{width:100%}.status-counts{grid-template-columns:repeat(3,minmax(0,1fr))}.status-count{padding:10px}.status-count strong{font-size:19px}.dialog-head{align-items:start}.enquiry-dialog{padding:16px}}
+
+.project-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 16px}.project-tools .filter-label{width:auto}.inline-count{display:inline-grid;place-items:center;min-width:25px;height:25px;margin-left:5px;padding:0 7px;border-radius:20px;background:#243345;color:var(--lime);font-size:12px;vertical-align:middle}.tab-subcount{font-size:10px;color:var(--muted);margin-left:4px}.edit-mode-notice{padding:10px 12px;border:1px solid #7d9145;border-radius:8px;background:#26331a;color:#e1f7ad;font-size:12px;line-height:1.5;margin:0 0 15px}@media(max-width:650px){.project-tools{grid-template-columns:1fr}.tab-subcount{display:none}}
