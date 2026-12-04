@@ -149,18 +149,20 @@
   document.querySelectorAll(".tab").forEach(button=>button.addEventListener("click",()=>setTab(button.dataset.tab)));
   document.querySelectorAll("[data-go]").forEach(button=>button.addEventListener("click",()=>setTab(button.dataset.go)));
   $("enquiryFilter").addEventListener("change",renderEnquiries);
-  $("enquiryList").addEventListener("change",async event=>{
-    const select=event.target.closest(".enquiry-status");
-    if(!select)return;
-    const old=enquiries.find(item=>item.id===select.dataset.enquiryId)?.status;
-    select.disabled=true;
-    try {
-      await api("/admin/enquiries",{method:"PATCH",body:JSON.stringify({id:select.dataset.enquiryId,status:select.value})});
-      const item=enquiries.find(entry=>entry.id===select.dataset.enquiryId);
-      if(item)item.status=select.value;
-      renderEnquiries();renderStats();setNotice("Enquiry status updated.");
-    } catch(error) {select.value=old || "new";setNotice(error.message);}
-    finally {select.disabled=false;}
+  ["enquiryList","recentEnquiries"].forEach(containerId=>{
+    $(containerId).addEventListener("change",async event=>{
+      const select=event.target.closest(".enquiry-status");
+      if(!select)return;
+      const old=enquiries.find(item=>item.id===select.dataset.enquiryId)?.status;
+      select.disabled=true;
+      try {
+        await api("/admin/enquiries",{method:"PATCH",body:JSON.stringify({id:select.dataset.enquiryId,status:select.value})});
+        const item=enquiries.find(entry=>entry.id===select.dataset.enquiryId);
+        if(item)item.status=select.value;
+        renderEnquiries();renderStats();setNotice("Enquiry status updated.");
+      } catch(error) {select.value=old || "new";setNotice(error.message);}
+      finally {select.disabled=false;}
+    });
   });
   $("projectList").addEventListener("click",event=>{
     const button=event.target.closest(".edit-project");
@@ -188,8 +190,4 @@
   client.auth.getSession().then(({data})=>{
     if(data.session)verifyAdmin();else showLogin();
   }).catch(()=>showLogin("Unable to restore your session. Please sign in."));
-  client.auth.onAuthStateChange((event,session)=>{
-    if(event==="SIGNED_OUT")showLogin();
-    if(event==="SIGNED_IN" && session && $("dashboardView").hidden)verifyAdmin();
-  });
 })();
