@@ -54,11 +54,23 @@
 
       <section class="panel" id="panel-enquiries">
         <div class="panel-heading"><div><p class="eyebrow">CUSTOMER MESSAGES</p><h2>Enquiry inbox</h2></div>
-          <label class="filter-label">Filter status
-            <select id="enquiryFilter">
-              <option value="">All statuses</option><option value="new">New</option><option value="in_progress">In progress</option><option value="responded">Responded</option><option value="closed">Closed</option><option value="spam">Spam</option>
-            </select>
-          </label>
+          <div class="enquiry-tools">
+            <label class="filter-label">Search enquiries
+              <input id="enquirySearch" type="search" placeholder="Name or email address" autocomplete="off">
+            </label>
+            <label class="filter-label">Filter status
+              <select id="enquiryFilter">
+                <option value="">All statuses</option><option value="new">New</option><option value="in_progress">In progress</option><option value="responded">Responded</option><option value="closed">Closed</option><option value="spam">Spam</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="status-counts" aria-label="Enquiry counts by status">
+          <div class="status-count"><span>New</span><strong id="countNew">0</strong></div>
+          <div class="status-count"><span>In progress</span><strong id="countInProgress">0</strong></div>
+          <div class="status-count"><span>Responded</span><strong id="countResponded">0</strong></div>
+          <div class="status-count"><span>Closed</span><strong id="countClosed">0</strong></div>
+          <div class="status-count"><span>Spam</span><strong id="countSpam">0</strong></div>
         </div>
         <div id="enquiryList" class="record-list"><p class="muted">Loading…</p></div>
       </section>
@@ -83,6 +95,11 @@
         <div class="panel-heading project-list-heading"><div><p class="eyebrow">SAVED RECORDS</p><h2>All projects</h2></div></div>
         <div id="projectList" class="record-list"><p class="muted">Loading…</p></div>
       </section>
+
+      <dialog class="enquiry-dialog" id="enquiryDialog" aria-labelledby="enquiryDialogTitle">
+        <div class="dialog-head"><div><p class="eyebrow">CUSTOMER ENQUIRY</p><h2 id="enquiryDialogTitle">Enquiry details</h2></div><button class="ghost" id="closeEnquiryDialog" type="button" aria-label="Close enquiry details">Close ✕</button></div>
+        <div id="enquiryDetails" class="enquiry-details"></div>
+      </dialog>
       <footer class="admin-footer">Junior Dangote · Private administration · <a href="./">Return to website</a></footer>
     </section>
   </main>
