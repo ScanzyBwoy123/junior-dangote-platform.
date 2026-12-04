@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b12">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Admin Dashboard — Junior Dangote</title>
+  <link rel="stylesheet" href="admin.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <section class="login-card" id="loginView">
+      <a class="brand" href="./"><span class="brand-mark">JD<span>.</span></span><span>JUNIOR <b>DANGOTE</b></span></a>
+      <p class="eyebrow">PRIVATE ADMINISTRATION</p>
+      <h1>Welcome back.</h1>
+      <p class="muted">Sign in with your existing Junior Dangote administrator account.</p>
+      <form id="loginForm">
+        <label>Email address<input id="loginEmail" type="email" autocomplete="username" required maxlength="254" placeholder="Admin email"></label>
+        <label>Password<input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Your password"></label>
+        <button class="primary" id="loginButton" type="submit">Sign in <span>↗</span></button>
+      </form>
+      <p class="notice" id="loginNotice" role="status"></p>
+      <a class="back-link" href="./">← Back to public website</a>
+    </section>
+
+    <section id="dashboardView" hidden>
+      <header class="topbar">
+        <a class="brand" href="./"><span class="brand-mark">JD<span>.</span></span><span>JUNIOR <b>DANGOTE</b></span></a>
+        <div class="account"><span id="adminIdentity"></span><button class="ghost" id="logoutButton">Sign out</button></div>
+      </header>
+      <div class="welcome">
+        <div><p class="eyebrow">CONTROL CENTRE</p><h1>Admin dashboard</h1><p class="muted">Manage customer enquiries and the projects shown on your website.</p></div>
+        <a class="ghost" href="./" target="_blank" rel="noopener">View public website ↗</a>
+      </div>
+      <nav class="tabs" aria-label="Dashboard sections">
+        <button class="tab active" data-tab="overview">Overview</button>
+        <button class="tab" data-tab="enquiries">Enquiries <span id="newCount" class="count">0</span></button>
+        <button class="tab" data-tab="projects">Projects</button>
+      </nav>
+      <p class="notice global-notice" id="globalNotice" role="status"></p>
+
+      <section class="panel active" id="panel-overview">
+        <div class="stats">
+          <article class="stat"><span>Total enquiries</span><strong id="statTotal">—</strong></article>
+          <article class="stat"><span>New enquiries</span><strong id="statNew">—</strong></article>
+          <article class="stat"><span>Active projects</span><strong id="statProjects">—</strong></article>
+        </div>
+        <div class="panel-heading"><div><p class="eyebrow">LATEST ACTIVITY</p><h2>Recent enquiries</h2></div><button class="text-button" data-go="enquiries">View all →</button></div>
+        <div id="recentEnquiries" class="record-list"><p class="muted">Loading…</p></div>
+      </section>
+
+      <section class="panel" id="panel-enquiries">
+        <div class="panel-heading"><div><p class="eyebrow">CUSTOMER MESSAGES</p><h2>Enquiry inbox</h2></div>
+          <label class="filter-label">Filter status
+            <select id="enquiryFilter">
+              <option value="">All statuses</option><option value="new">New</option><option value="in_progress">In progress</option><option value="responded">Responded</option><option value="closed">Closed</option><option value="spam">Spam</option>
+            </select>
+          </label>
+        </div>
+        <div id="enquiryList" class="record-list"><p class="muted">Loading…</p></div>
+      </section>
+
+      <section class="panel" id="panel-projects">
+        <div class="panel-heading"><div><p class="eyebrow">PUBLIC PROJECT DIRECTORY</p><h2>Manage projects</h2></div></div>
+        <form id="projectForm" class="project-form">
+          <input type="hidden" id="projectId">
+          <div class="form-heading"><h3 id="projectFormTitle">Add a project</h3><span class="muted">Changes appear on the public homepage when published.</span></div>
+          <div class="form-grid">
+            <label>Project name<input id="projectName" required maxlength="120" placeholder="Project name"></label>
+            <label>URL slug<input id="projectSlug" required maxlength="140" pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="project-name"></label>
+            <label>Status<select id="projectStatus"><option value="existing">Existing</option><option value="in_development">In development</option><option value="upcoming">Upcoming</option><option value="paused">Paused</option><option value="archived">Archived</option></select></label>
+            <label>Display order<input id="projectOrder" type="number" step="1" value="0"></label>
+            <label class="wide">Public project URL<input id="projectUrl" type="url" placeholder="https://..."></label>
+            <label class="wide">Repository URL (optional)<input id="projectRepo" type="url" placeholder="https://github.com/..."></label>
+            <label class="wide">Description<textarea id="projectDescription" rows="3" maxlength="3000" placeholder="Briefly describe this project"></textarea></label>
+          </div>
+          <label class="check-label"><input id="projectPublic" type="checkbox" checked> Show this project on the public website</label>
+          <div class="form-actions"><button class="primary" type="submit" id="saveProjectButton">Add project</button><button class="ghost" type="button" id="cancelEditButton" hidden>Cancel edit</button></div>
+        </form>
+        <div class="panel-heading project-list-heading"><div><p class="eyebrow">SAVED RECORDS</p><h2>All projects</h2></div></div>
+        <div id="projectList" class="record-list"><p class="muted">Loading…</p></div>
+      </section>
+      <footer class="admin-footer">Junior Dangote · Private administration · <a href="./">Return to website</a></footer>
+    </section>
+  </main>
+</body>
+</html>
