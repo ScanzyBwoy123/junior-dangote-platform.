@@ -72,6 +72,9 @@
     $("statNew").textContent=fresh;
     $("statProjects").textContent=projects.filter(item=>item.status!=="archived").length;
     $("newCount").textContent=fresh;
+    $("enquiryTotalCount").textContent=enquiries.length;
+    $("projectCount").textContent=projects.length;
+    $("projectListCount").textContent=projects.length;
     const counts={new:fresh,in_progress:0,responded:0,closed:0,spam:0};
     enquiries.forEach(item=>{if(Object.prototype.hasOwnProperty.call(counts,item.status))counts[item.status]++;});
     $("countNew").textContent=counts.new;
@@ -118,7 +121,17 @@
     $("enquiryDialog").showModal();
   }
   function renderProjects() {
-    $("projectList").innerHTML=projects.map(project=>{
+    const query=$("projectSearch").value.trim().toLowerCase();
+    const statusFilter=$("projectStatusFilter").value;
+    const visibilityFilter=$("projectVisibilityFilter").value;
+    const filtered=projects.filter(project=>{
+      const matchesQuery=!query || [project.name,project.slug].some(value=>String(value||"").toLowerCase().includes(query));
+      const matchesStatus=!statusFilter || project.status===statusFilter;
+      const matchesVisibility=!visibilityFilter || (visibilityFilter==="public"?Boolean(project.is_public):!project.is_public);
+      return matchesQuery && matchesStatus && matchesVisibility;
+    });
+    $("projectListCount").textContent=filtered.length+" / "+projects.length;
+    $("projectList").innerHTML=filtered.map(project=>{
       const status=project.status || "upcoming";
       return `<article class="record">
         <div class="record-head"><div><h3>${escapeHTML(project.name)}</h3><div class="record-meta">/${escapeHTML(project.slug)} · Order ${Number(project.display_order)||0} · ${project.is_public?"Visible publicly":"Hidden from public"}</div></div><span class="status ${escapeHTML(status)}">${escapeHTML(projectStatusLabels[status]||status)}</span></div>
@@ -135,6 +148,7 @@
     $("projectFormTitle").textContent="Add a project";
     $("saveProjectButton").textContent="Add project";
     $("cancelEditButton").hidden=true;
+    $("editModeNotice").hidden=true;
   }
   function editProject(id) {
     const item=projects.find(project=>project.id===id);
@@ -151,6 +165,7 @@
     $("projectFormTitle").textContent="Edit project";
     $("saveProjectButton").textContent="Save changes";
     $("cancelEditButton").hidden=false;
+    $("editModeNotice").hidden=false;
     $("projectForm").scrollIntoView({behavior:"smooth",block:"start"});
   }
   $("loginForm").addEventListener("submit",async event=>{
@@ -198,7 +213,12 @@
     const button=event.target.closest(".edit-project");
     if(button)editProject(button.dataset.projectId);
   });
-  $("cancelEditButton").addEventListener("click",resetProjectForm);
+  $("cancelEditButton").addEventListener("click",()=>{
+    const editing=Boolean($("projectId").value);
+    if(editing && !window.confirm("Cancel editing? Your unsaved changes will be discarded."))return;
+    resetProjectForm();
+  });
+  ["projectSearch","projectStatusFilter","projectVisibilityFilter"].forEach(id=>$(id).addEventListener(id==="projectSearch"?"input":"change",renderProjects));
   $("projectForm").addEventListener("submit",async event=>{
     event.preventDefault();
     const id=$("projectId").value;
