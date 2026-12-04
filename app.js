@@ -8,6 +8,27 @@ const fallbackProjects = [
   {name:"Instagram automation",category:"Social integration",description:"Planned social publishing and workflow integration.",status:"Upcoming"},
   {name:"YouTube automation",category:"Social integration",description:"Planned YouTube workflow and channel integration.",status:"Upcoming"},
   {name:"TikTok automation",category:"Social integration",description:"Planned TikTok workflow and publishing integration.",status:"Upcoming"}
+,
+  {"name":"DevTools API","category":"Developer tools","description":"A lightweight rule-based API for generating practice questions and educational learning content.","status":"In Development","url":"https://github.com/ScanzyBwoy123/devtools-api"},
+  {"name":"AI Science Cartoon Studio","category":"Education technology","description":"An AI-powered scientific cartoon and animation generator for educational and social video content.","status":"In Development","url":"https://github.com/ScanzyBwoy123/-ai-science-cartoon-studio"},
+  {"name":"Junior Dangote Assistant","category":"AI assistant","description":"A digital assistant project in the Junior Dangote ecosystem.","status":"In Development","url":"https://github.com/ScanzyBwoy123/dangote-junior-assistant"},
+  {"name":"Junior Dangote Twin","category":"AI assistant","description":"A personal AI digital twin project focused on memory, voice and personality.","status":"In Development","url":"https://github.com/ScanzyBwoy123/junior-dangote-twin"},
+  {"name":"TokBoost GH","category":"Digital platform","description":"A digital platform currently under development.","status":"In Development","url":"https://github.com/ScanzyBwoy123/TokBoost-GH"},
+  {"name":"PulsePrep Shareable Exams","category":"Education technology","description":"A nursing exam builder with manual question entry, AI question generation and shareable practice exams.","status":"In Development","url":"https://github.com/ScanzyBwoy123/-PulsePrep-Shareable-Exams"},
+  {"name":"GoalMind AI","category":"Sports analytics","description":"An AI-powered football prediction platform that analyzes historical match data to estimate outcomes and football statistics.","status":"In Development","url":"https://github.com/ScanzyBwoy123/GoalMind-AI"},
+  {"name":"SnapShare","category":"Photo sharing","description":"A photo-sharing platform for uploading, viewing and downloading event photos.","status":"In Development","url":"https://github.com/ScanzyBwoy123/snapshare"},
+  {"name":"LectureNote AI","category":"Education technology","description":"An education-focused project currently under development.","status":"In Development","url":"https://github.com/ScanzyBwoy123/LectureNote-AI"},
+  {"name":"ArtifyGH","category":"Creative platform","description":"A creative digital project currently under development.","status":"In Development","url":"https://github.com/ScanzyBwoy123/ArtifyGH"},
+  {"name":"JD IQ","category":"Research and intelligence","description":"An autonomous scientific intelligence and discovery system.","status":"In Development","url":"https://github.com/ScanzyBwoy123/jd-iq"},
+  {"name":"ResearchMate AI","category":"Research technology","description":"An AI-powered research and innovation platform for literature discovery, research writing, data analysis and source verification.","status":"In Development","url":"https://github.com/ScanzyBwoy123/researchmate-ai-"},
+  {"name":"JU LIVE","category":"Digital platform","description":"A digital platform currently under development.","status":"In Development","url":"https://github.com/ScanzyBwoy123/JU_LIVE"},
+  {"name":"Android CCTV Signaling","category":"Android technology","description":"An Android-focused CCTV signaling project currently under development.","status":"In Development","url":"https://github.com/ScanzyBwoy123/Android-CCTV-Signaling"},
+  {"name":"Junior Notepad","category":"Productivity","description":"A modern, lightweight note-taking and text-editing application.","status":"In Development","url":"https://github.com/ScanzyBwoy123/junior-notepad"},
+  {"name":"Brain Battle: Science Edition","category":"Education technology","description":"A science-themed learning and challenge project currently under development.","status":"In Development","url":"https://github.com/ScanzyBwoy123/-brain-battle-science-edition"},
+  {"name":"Mini Task Tracker","category":"Productivity","description":"A lightweight task-tracking project currently under development.","status":"In Development","url":"https://github.com/ScanzyBwoy123/mini-task-tracker"},
+  {"name":"Hacker Pro CS","category":"Computing education","description":"An educational computing and cybersecurity project.","status":"In Development","url":"https://github.com/ScanzyBwoy123/Hacker-Pro-CS"},
+  {"name":"MayGad","category":"Digital platform","description":"A digital project currently under development.","status":"In Development","url":"https://github.com/ScanzyBwoy123/MayGad"},
+  {"name":"Pro","category":"Digital platform","description":"A digital project currently under development.","status":"In Development","url":"https://github.com/ScanzyBwoy123/Pro"}
 ];
 const symbolFor = name => name.split(/[^a-z0-9]/i).filter(Boolean).slice(0,2).map(x=>x[0]).join("").toUpperCase() || "JD";
 const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -23,7 +44,7 @@ function renderProjects(projects){
   const grid=document.getElementById("projectGrid");
   if(!grid)return;
   grid.innerHTML=projects.map(project=>{
-    const url=project.public_url || project.url || "";
+    const url=project.public_url || project.url || project.repository_url || "";
     const safeUrl = /^https:\/\//i.test(url) ? url : "";
     return `<article class="project-card"><div class="project-top"><span class="project-symbol">${escapeHTML(project.symbol || symbolFor(project.name))}</span><span class="project-status">${escapeHTML(displayStatus(project.status))}</span></div><h3>${escapeHTML(project.name)}</h3><p>${escapeHTML(project.description || project.category || "Junior Dangote project")}</p>${safeUrl? `<a class="project-link" href="${escapeHTML(safeUrl)}" target="_blank" rel="noopener">Explore project ↗</a>` : '<span class="project-link disabled">Details coming soon</span>'}</article>`;
   }).join("");
