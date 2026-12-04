@@ -72,6 +72,13 @@
     $("statNew").textContent=fresh;
     $("statProjects").textContent=projects.filter(item=>item.status!=="archived").length;
     $("newCount").textContent=fresh;
+    const counts={new:fresh,in_progress:0,responded:0,closed:0,spam:0};
+    enquiries.forEach(item=>{if(Object.prototype.hasOwnProperty.call(counts,item.status))counts[item.status]++;});
+    $("countNew").textContent=counts.new;
+    $("countInProgress").textContent=counts.in_progress;
+    $("countResponded").textContent=counts.responded;
+    $("countClosed").textContent=counts.closed;
+    $("countSpam").textContent=counts.spam;
     $("recentEnquiries").innerHTML=enquiries.slice(0,4).map(enquiryCard).join("") || '<p class="muted">No enquiries have arrived yet.</p>';
   }
   function enquiryCard(item) {
@@ -82,7 +89,7 @@
     return `<article class="record">
       <div class="record-head"><div><h3>${name}</h3><div class="record-meta">${email} · ${service}<br>${escapeHTML(formatDate(item.created_at))}${item.phone?" · "+escapeHTML(item.phone):""}</div></div><span class="status ${escapeHTML(status)}">${escapeHTML(statusLabels[status]||status)}</span></div>
       <p class="record-message">${escapeHTML(item.message)}</p>
-      <div class="record-actions"><a class="small-link" href="mailto:${email}?subject=${encodeURIComponent("Re: Junior Dangote enquiry")}">Reply by email ↗</a>
+      <div class="record-actions"><button class="view-enquiry" type="button" data-view-enquiry="${escapeHTML(item.id)}">View full details</button><a class="small-link" href="mailto:${email}?subject=${encodeURIComponent("Re: Junior Dangote enquiry")}">Reply by email ↗</a>
       <label class="filter-label">Update status<select data-enquiry-id="${escapeHTML(item.id)}" class="enquiry-status">
         ${Object.entries(statusLabels).map(([value,label])=>`<option value="${value}" ${value===status?"selected":""}>${label}</option>`).join("")}
       </select></label></div>
@@ -90,8 +97,25 @@
   }
   function renderEnquiries() {
     const filter=$("enquiryFilter").value;
-    const list=filter?enquiries.filter(item=>item.status===filter):enquiries;
-    $("enquiryList").innerHTML=list.map(enquiryCard).join("") || '<p class="muted">No enquiries match this filter.</p>';
+    const query=$("enquirySearch").value.trim().toLowerCase();
+    const list=enquiries.filter(item=>{
+      const matchesStatus=!filter || item.status===filter;
+      const matchesSearch=!query || [item.customer_name,item.email].some(value=>String(value||"").toLowerCase().includes(query));
+      return matchesStatus && matchesSearch;
+    });
+    $("enquiryList").innerHTML=list.map(enquiryCard).join("") || '<p class="muted">No enquiries match your search and filter.</p>';
+  }
+  function openEnquiryDetails(id) {
+    const item=enquiries.find(entry=>entry.id===id);
+    if(!item)return;
+    const fields=[
+      ["Customer",item.customer_name],["Email",item.email],["Phone",item.phone || "Not provided"],
+      ["Service",item.service || "General enquiry"],["Received",formatDate(item.created_at)],
+      ["Status",statusLabels[item.status] || item.status || "New"],["Message",item.message]
+    ];
+    $("enquiryDetails").innerHTML=fields.map(([label,value])=>'<div class="detail-field"><span>'+escapeHTML(label)+'</span><p>'+escapeHTML(value)+'</p></div>').join("")+
+      '<div class="detail-actions"><a class="primary" href="mailto:'+encodeURIComponent(item.email)+'?subject='+encodeURIComponent("Re: Junior Dangote enquiry")+'">Reply by email ↗</a></div>';
+    $("enquiryDialog").showModal();
   }
   function renderProjects() {
     $("projectList").innerHTML=projects.map(project=>{
@@ -149,7 +173,13 @@
   document.querySelectorAll(".tab").forEach(button=>button.addEventListener("click",()=>setTab(button.dataset.tab)));
   document.querySelectorAll("[data-go]").forEach(button=>button.addEventListener("click",()=>setTab(button.dataset.go)));
   $("enquiryFilter").addEventListener("change",renderEnquiries);
+  $("enquirySearch").addEventListener("input",renderEnquiries);
+  $("closeEnquiryDialog").addEventListener("click",()=>$("enquiryDialog").close());
   ["enquiryList","recentEnquiries"].forEach(containerId=>{
+    $(containerId).addEventListener("click",event=>{
+      const button=event.target.closest("[data-view-enquiry]");
+      if(button)openEnquiryDetails(button.dataset.viewEnquiry);
+    });
     $(containerId).addEventListener("change",async event=>{
       const select=event.target.closest(".enquiry-status");
       if(!select)return;
