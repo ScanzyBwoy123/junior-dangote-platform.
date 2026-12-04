@@ -37,14 +37,14 @@
       </div>
       <nav class="tabs" aria-label="Dashboard sections">
         <button class="tab active" data-tab="overview">Overview</button>
-        <button class="tab" data-tab="enquiries">Enquiries <span id="newCount" class="count">0</span></button>
-        <button class="tab" data-tab="projects">Projects</button>
+        <button class="tab" data-tab="enquiries">Enquiries <span id="enquiryTotalCount" class="count">0</span><span class="tab-subcount"> new: <span id="newCount">0</span></span></button>
+        <button class="tab" data-tab="projects">Projects <span id="projectCount" class="count">0</span></button>
       </nav>
       <p class="notice global-notice" id="globalNotice" role="status"></p>
 
       <section class="panel active" id="panel-overview">
         <div class="stats">
-          <article class="stat"><span>Total enquiries</span><strong id="statTotal">—</strong></article>
+          <article class="stat"><span>Latest enquiries loaded</span><strong id="statTotal">—</strong></article>
           <article class="stat"><span>New enquiries</span><strong id="statNew">—</strong></article>
           <article class="stat"><span>Active projects</span><strong id="statProjects">—</strong></article>
         </div>
@@ -80,6 +80,7 @@
         <form id="projectForm" class="project-form">
           <input type="hidden" id="projectId">
           <div class="form-heading"><h3 id="projectFormTitle">Add a project</h3><span class="muted">Changes appear on the public homepage when published.</span></div>
+          <p class="edit-mode-notice" id="editModeNotice" hidden>Editing an existing project. Review the fields before saving, or cancel to leave it unchanged.</p>
           <div class="form-grid">
             <label>Project name<input id="projectName" required maxlength="120" placeholder="Project name"></label>
             <label>URL slug<input id="projectSlug" required maxlength="140" pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="project-name"></label>
@@ -92,7 +93,12 @@
           <label class="check-label"><input id="projectPublic" type="checkbox" checked> Show this project on the public website</label>
           <div class="form-actions"><button class="primary" type="submit" id="saveProjectButton">Add project</button><button class="ghost" type="button" id="cancelEditButton" hidden>Cancel edit</button></div>
         </form>
-        <div class="panel-heading project-list-heading"><div><p class="eyebrow">SAVED RECORDS</p><h2>All projects</h2></div></div>
+        <div class="panel-heading project-list-heading"><div><p class="eyebrow">SAVED RECORDS</p><h2>All projects <span id="projectListCount" class="inline-count">0</span></h2></div></div>
+        <div class="project-tools">
+          <label class="filter-label">Search projects<input id="projectSearch" type="search" placeholder="Project name or slug" autocomplete="off"></label>
+          <label class="filter-label">Filter status<select id="projectStatusFilter"><option value="">All statuses</option><option value="existing">Existing</option><option value="in_development">In development</option><option value="upcoming">Upcoming</option><option value="paused">Paused</option><option value="archived">Archived</option></select></label>
+          <label class="filter-label">Website visibility<select id="projectVisibilityFilter"><option value="">All projects</option><option value="public">Public</option><option value="hidden">Hidden</option></select></label>
+        </div>
         <div id="projectList" class="record-list"><p class="muted">Loading…</p></div>
       </section>
 
