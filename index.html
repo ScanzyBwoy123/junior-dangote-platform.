@@ -60,6 +60,24 @@
 
     <section class="project-section" id="projects"><div class="section-wrap">
       <div class="section-heading"><div><div class="eyebrow">SELECTED WORK</div><h2>Our digital <span>ecosystem.</span></h2></div><p>A growing collection of products and platforms. New projects can be added through the project registry.</p></div>
+      <div class="project-toolbar" aria-label="Project filters">
+        <div class="project-count" id="projectCount" aria-live="polite">Loading projects…</div>
+        <div class="project-filters">
+          <label>Category
+            <select id="projectCategoryFilter" aria-label="Filter projects by category">
+              <option value="all">All categories</option>
+            </select>
+          </label>
+          <label>Status
+            <select id="projectStatusFilter" aria-label="Filter projects by status">
+              <option value="all">All statuses</option>
+              <option value="existing">Existing</option>
+              <option value="in_development">In Development</option>
+              <option value="upcoming">Upcoming</option>
+            </select>
+          </label>
+        </div>
+      </div>
       <div class="project-grid" id="projectGrid" aria-live="polite"></div>
       <div class="registry-note"><span class="registry-dot"></span> Modular project directory · Designed to grow as we build</div>
     </div></section>
