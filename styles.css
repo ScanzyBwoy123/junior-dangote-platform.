@@ -14,3 +14,32 @@
 :focus-visible{outline:2px solid var(--lime);outline-offset:4px}
 @media(max-width:900px){.hero h1{font-size:clamp(44px,5.8vw,56px);letter-spacing:-2.6px}.hero-lead{font-size:14px}}
 @media(max-width:680px){.hero h1{max-width:560px;font-size:clamp(42px,11.5vw,56px);line-height:1.08;letter-spacing:-2.5px}.hero-lead{font-size:13px;line-height:1.85}.hero-actions{flex-wrap:wrap}.hero-actions .button{min-height:48px}.hero-proof{font-size:9px}}
+
+
+/* Portfolio cards and project discovery controls */
+.project-toolbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:-12px 0 22px;padding:15px 17px;border:1px solid var(--line);border-radius:10px;background:#111a27}
+.project-count{color:#aab8c8;font-size:10px;font-weight:600;letter-spacing:.5px}
+.project-filters{display:flex;gap:12px;align-items:center}
+.project-filters label{display:flex;align-items:center;gap:8px;color:#9eacbd;font-size:9px}
+.project-filters select{min-width:145px;padding:9px 30px 9px 11px;border:1px solid #344457;border-radius:7px;background:#0b121d;color:#edf3f9;font:10px var(--font)}
+.project-card{position:relative;min-height:245px;padding:23px;overflow:hidden}
+.project-card::after{content:"";position:absolute;width:130px;height:130px;right:-72px;top:-76px;border:1px solid #c8f36b1b;border-radius:50%;pointer-events:none}
+.project-top{gap:12px}
+.project-status{white-space:nowrap}
+.project-status.status-existing{color:#a9e9d0;border-color:#3e806b;background:#2b8a6412}
+.project-status.status-in_development{color:var(--lime);border-color:#647b4a;background:#c8f36b0b}
+.project-status.status-upcoming{color:#b6c6dc;border-color:#53677d;background:#6d8cad12}
+.project-category{align-self:flex-start;margin-top:20px;padding:5px 8px;border-radius:5px;background:#ffffff08;color:#aebdce;font-size:8px;letter-spacing:.7px;text-transform:uppercase}
+.project-card h3{margin:12px 0 8px;font-size:17px;line-height:1.35}
+.project-card p{font-size:11px;line-height:1.75}
+.project-link{display:inline-flex;align-items:center;gap:7px;font-weight:700}
+.project-link span{transition:transform .2s ease}
+.project-link:hover span{transform:translate(3px,-2px)}
+.project-empty{grid-column:1/-1;padding:35px 20px;border:1px dashed #3b4b5e;border-radius:10px;color:#9eacbd;text-align:center;font-size:12px}
+@media(max-width:680px){
+  .project-toolbar{align-items:stretch;flex-direction:column;gap:13px;margin-top:0}
+  .project-filters{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .project-filters label{align-items:stretch;flex-direction:column;gap:6px}
+  .project-filters select{width:100%;min-width:0}
+  .project-card{min-height:205px;padding:20px}
+}
