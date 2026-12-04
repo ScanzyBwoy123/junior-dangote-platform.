@@ -176,7 +176,7 @@
       name:$("projectName").value.trim(),slug:$("projectSlug").value.trim(),
       description:$("projectDescription").value.trim() || null,status:$("projectStatus").value,
       public_url:$("projectUrl").value.trim() || null,repository_url:$("projectRepo").value.trim() || null,
-      display_order:Number($("projectOrder").value),is_public:$("projectPublic").checked
+      display_order:Number($("projectOrder").value),is_public:$("projectPublic").checked && $("projectStatus").value!=="archived"
     };
     if(!Number.isInteger(payload.display_order)){setNotice("Display order must be a whole number.");return;}
     const button=$("saveProjectButton");button.disabled=true;button.textContent="Saving…";
