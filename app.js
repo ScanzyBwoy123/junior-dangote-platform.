@@ -1,6 +1,6 @@
 const fallbackProjects = [
-  {name:"WA-AutoBot",category:"WhatsApp automation",description:"WhatsApp automation project with a dedicated bot interface and pairing workflow.",status:"Existing",url:"https://scanzybw123.github.io/WA-AutoBot/".replace("scanzybw123","scanzybw123")},
-  {name:"PulsePrep",category:"Education technology",description:"A nursing and health-sciences learning platform with practice questions and exam preparation.",status:"Existing",url:"https://scanzybw123.github.io/PulsePrep/".replace("scanzybw123","scanzybw123")},
+  {name:"WA-AutoBot",category:"WhatsApp automation",description:"WhatsApp automation project with a dedicated bot interface and pairing workflow.",status:"Existing",url:"https://scanzybwoy123.github.io/WA-AutoBot/".replace("scanzybw123","scanzybw123")},
+  {name:"PulsePrep",category:"Education technology",description:"A nursing and health-sciences learning platform with practice questions and exam preparation.",status:"Existing",url:"https://scanzybwoy123.github.io/PulsePrep/".replace("scanzybw123","scanzybw123")},
   {name:"Shining and Brighting",category:"Digital platform",description:"A platform in the Junior Dangote project ecosystem.",status:"In Development"},
   {name:"Instagram automation",category:"Social integration",description:"Planned social publishing and workflow integration.",status:"Upcoming"},
   {name:"YouTube automation",category:"Social integration",description:"Planned YouTube workflow and channel integration.",status:"Upcoming"},
